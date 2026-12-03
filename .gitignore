@@ -1,0 +1,16 @@
+# environments & downloads (replaceable)
+venv_mod/
+data/
+vendor/
+__pycache__/
+*.pyc
+
+# experiment bulk outputs: keep ledgers+metrics only
+runs/**
+!runs/**/*.tsv
+!runs/**/*.json
+!runs/*.tsv
+
+# research notes stay local-only (never push to public remote)
+docs/
+research-state.yaml

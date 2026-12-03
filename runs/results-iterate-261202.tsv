@@ -1,0 +1,12 @@
+# metric_direction: maximize
+iteration	timestamp	commit	metric	delta	guard	guard-metric	status	description
+0	2026-12-02T21:10:00	-	0.8372	0.0	pass	-	baseline	classical CHM + local-maxima + watershed on synthetic smoke scene (seed 42)
+1	2026-12-02T21:45:00	-	0.8636	+0.0264	pass	-	keep	module h-maxima prominence seeds (skimage) replaces fixed-distance local maxima; 3-seed mean 0.8529 vs 0.7498
+2	2026-12-02T21:46:00	-	0.9362	+0.0990	pass	-	keep	module HDBSCAN trunk-zone split (sklearn) on top of v0 seeds; 3-seed mean 0.9262
+3	2026-12-02T21:47:00	-	0.9583	+0.0221	pass	-	keep	combined hmaxima+hdbscan; 3-seed mean 0.9861 (seed43/44 = 1.0000); incumbent
+4	2026-12-02T22:56:00	-	0.9362	-0.0221	pass	-	comparator	TreeLearn pretrained (ecker-lab, 161*, weights MD5-verified) zero-shot on synthetic; 3-seed mean 0.9223 vs incumbent 0.9861; matched mIoU higher (0.887 vs 0.823)
+5	2026-12-03T10:20:00	-	0.8333	-0.0363	pass	-	discard	module SAM-CHM seeds (segment-anything 55k*) on occluded benchmark; 3-seed mean 0.833 vs incumbent 0.936; over-segments crowns
+6	2026-12-03T10:24:00	-	0.7843	-0.0853	pass	-	discard	SAM retry: 4x upsample + percentile stretch; mean 0.807; hypothesis refuted twice
+7	2026-12-03T10:27:00	-	0.7857	-0.0839	pass	-	discard	felzenszwalb superpixel seeds (skimage); mean 0.755; image-domain proposals inferior to CHM peak evidence on this benchmark
+8	2026-12-03T10:35:00	-	0.5500	-0.3196	pass	-	comparator	TreeLearn pretrained on occluded scenes (trunk_keep=0.35); mean 0.661 — trunk-dependent detection collapses; incumbent 0.936
+9	2026-12-03T10:20:00	43d1a7b	0.8696	0.0000	pass	-	tie	module CenterPoint-style learned heatmap seeds (TinyUNet, 200 synthetic scenes, loss 0.0018); occluded mean 0.936 = incumbent; seed-stage alone 0.762 vs 0.700 (hmaxima); bottleneck now the split/assignment stage
